@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Рабия ✨</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            color: white;
+            position: relative;
+        }
+
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+        }
+
+        .floating-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .shape {
+            position: absolute;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        .circle {
+            border-radius: 50%;
+        }
+
+        .triangle {
+            width: 0;
+            height: 0;
+            background: transparent !important;
+            border-left: 20px solid transparent;
+            border-right: 20px solid transparent;
+            border-bottom: 35px solid rgba(255, 255, 255, 0.15);
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0) rotate(0deg);
+            }
+
+            50% {
+                transform: translateY(-20px) rotate(180deg);
+            }
+        }
+
+        .main-container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border-radius: 24px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            max-width: 500px;
+            width: 90%;
+            animation: fadeIn 1s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .name {
+            font-size: 4rem;
+            font-weight: 700;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4, #45b7d1, #96ceb4);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 20px;
+            text-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            letter-spacing: 2px;
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from {
+                filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.3));
+            }
+
+            to {
+                filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.6));
+            }
+        }
+
+        .heart-container {
+            margin: 30px 0;
+            position: relative;
+            height: 100px;
+        }
+
+        .heart {
+            position: absolute;
+            font-size: 40px;
+            animation: heartbeat 1.2s ease infinite;
+            text-shadow: 0 0 20px rgba(255, 107, 107, 0.7);
+        }
+
+        .heart:nth-child(1) {
+            left: 30%;
+            color: #ff6b6b;
+        }
+
+        .heart:nth-child(2) {
+            left: 50%;
+            transform: translateX(-50%);
+            color: #4ecdc4;
+            font-size: 50px;
+        }
+
+        .heart:nth-child(3) {
+            right: 30%;
+            color: #45b7d1;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .message {
+            font-size: 1.2rem;
+            line-height: 1.6;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 16px;
+            backdrop-filter: blur(10px);
+            animation: slideUp 0.8s ease-out 0.3s both;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .emoji-cloud {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin: 20px 0;
+            flex-wrap: wrap;
+        }
+
+        .emoji {
+            font-size: 1.5rem;
+            animation: bounce 1s infinite alternate;
+            opacity: 0;
+        }
+
+        .emoji:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .emoji:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .emoji:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .emoji:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .emoji:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        @keyframes bounce {
+            from {
+                transform: translateY(0) scale(0.8);
+                opacity: 0.5;
+            }
+
+            to {
+                transform: translateY(-10px) scale(1.1);
+                opacity: 1;
+            }
+        }
+
+        .modern-btn {
+            background: linear-gradient(45deg, #ff6b6b, #ff8e8e);
+            border: none;
+            padding: 15px 40px;
+            border-radius: 50px;
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 20px rgba(255, 107, 107, 0.3);
+            letter-spacing: 1px;
+            margin-top: 20px;
+        }
+
+        .modern-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(255, 107, 107, 0.4);
+            background: linear-gradient(45deg, #ff5252, #ff7b7b);
+        }
+
+        .modern-btn:active {
+            transform: translateY(0);
+        }
+
+        .particles {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            animation: particleFall linear infinite;
+        }
+
+        @keyframes particleFall {
+            to {
+                transform: translateY(100vh);
+            }
+        }
+
+        .social-icons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .icon:hover {
+            background: rgba(255, 255, 255, 0.2);
+            transform: scale(1.1) rotate(5deg);
+        }
+
+        @media (max-width: 600px) {
+            .name {
+                font-size: 3rem;
+            }
+
+            .main-container {
+                padding: 30px 20px;
+            }
+
+            .heart {
+                font-size: 30px;
+            }
+
+            .heart:nth-child(2) {
+                font-size: 40px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="background">
+        <div class="floating-shapes" id="shapes"></div>
+        <div class="particles" id="particles"></div>
+    </div>
+
+    <div class="main-container">
+        <h1 class="name">Рабия</h1>
+
+        <div class="emoji-cloud">
+            <div class="emoji">✨</div>
+            <div class="emoji">🌸</div>
+            <div class="emoji">💫</div>
+            <div class="emoji">🌺</div>
+            <div class="emoji">🌟</div>
+        </div>
+
+        <div class="heart-container">
+            <div class="heart">❤️</div>
+            <div class="heart">💖</div>
+            <div class="heart">💕</div>
+        </div>
+
+        <div class="message">
+            Самая прекрасная, сияющая и удивительная!
+            Ты делаешь мир ярче своей улыбкой и теплотой сердца.
+        </div>
+
+        <button class="modern-btn" id="surpriseBtn">✨ Сделать сюрприз</button>
+
+        <div class="social-icons">
+            <div class="icon">💌</div>
+            <div class="icon">📸</div>
+            <div class="icon">🎵</div>
+            <div class="icon">💝</div>
+        </div>
+    </div>
+
+    <script>
+        // Создаем плавающие формы
+        function createShapes() {
+            const container = document.getElementById('shapes');
+            for (let i = 0; i < 15; i++) {
+                const shape = document.createElement('div');
+                shape.className = Math.random() > 0.5 ? 'shape circle' : 'shape triangle';
+
+                const size = 20 + Math.random() * 80;
+                const left = Math.random() * 100;
+                const top = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = 3 + Math.random() * 4;
+
+                shape.style.width = `${size}px`;
+                shape.style.height = `${size}px`;
+                shape.style.left = `${left}%`;
+                shape.style.top = `${top}%`;
+                shape.style.animationDelay = `${delay}s`;
+                shape.style.animationDuration = `${duration}s`;
+
+                if (shape.classList.contains('circle')) {
+                    const colors = [
+                        'rgba(255, 107, 107, 0.1)',
+                        'rgba(78, 205, 196, 0.1)',
+                        'rgba(69, 183, 209, 0.1)',
+                        'rgba(150, 206, 180, 0.1)'
+                    ];
+                    shape.style.background = colors[Math.floor(Math.random() * colors.length)];
+                }
+
+                container.appendChild(shape);
+            }
+        }
+
+        // Создаем частицы
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+
+                const left = Math.random() * 100;
+                const delay = Math.random() * 5;
+                const duration = 2 + Math.random() * 3;
+                const size = 2 + Math.random() * 3;
+
+                particle.style.left = `${left}%`;
+                particle.style.animationDelay = `${delay}s`;
+                particle.style.animationDuration = `${duration}s`;
+                particle.style.width = `${size}px`;
+                particle.style.height = `${size}px`;
+
+                container.appendChild(particle);
+            }
+        }
+
+        // Анимация эмодзи
+        function animateEmojis() {
+            const emojis = document.querySelectorAll('.emoji');
+            emojis.forEach((emoji, index) => {
+                emoji.style.animation = `bounce 1s ${index * 0.1}s infinite alternate`;
+                emoji.style.opacity = '1';
+            });
+        }
+
+        // Кнопка сюрприза
+        document.getElementById('surpriseBtn').addEventListener('click', function () {
+            const btn = this;
+            btn.disabled = true;
+            btn.textContent = '✨ Ура!';
+
+            // Создаем конфетти
+            createConfetti();
+
+            // Анимация сердечек
+            const hearts = document.querySelectorAll('.heart');
+            hearts.forEach(heart => {
+                heart.style.animation = 'heartbeat 0.5s ease 3';
+            });
+
+            // Изменяем сообщение
+            const message = document.querySelector('.message');
+            message.innerHTML = '🎉 Ты заслуживаешь всего самого лучшего! <br>Спасибо, что ты есть 💖';
+            message.style.animation = 'none';
+            setTimeout(() => {
+                message.style.animation = 'slideUp 0.8s ease-out';
+            }, 10);
+
+            setTimeout(() => {
+                btn.disabled = false;
+                btn.textContent = '✨ Ещё сюрприз?';
+            }, 3000);
+        });
+
+        // Создаем конфетти
+        function createConfetti() {
+            const container = document.querySelector('.main-container');
+            const colors = ['#ff6b6b', '#4ecdc4', '#45b7d1', '#96ceb4', '#ffd166'];
+
+            for (let i = 0; i < 50; i++) {
+                const confetti = document.createElement('div');
+                confetti.style.position = 'absolute';
+                confetti.style.width = '10px';
+                confetti.style.height = '10px';
+                confetti.style.background = colors[Math.floor(Math.random() * colors.length)];
+                confetti.style.borderRadius = Math.random() > 0.5 ? '50%' : '0';
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '0';
+                confetti.style.zIndex = '1000';
+                confetti.style.opacity = '0.9';
+
+                container.appendChild(confetti);
+
+                // Анимация падения
+                const animation = confetti.animate([
+                    { transform: 'translateY(0) rotate(0deg)', opacity: 1 },
+                    { transform: `translateY(${container.offsetHeight}px) rotate(${360 + Math.random() * 360}deg)`, opacity: 0 }
+                ], {
+                    duration: 1000 + Math.random() * 1000,
+                    easing: 'cubic-bezier(0.215, 0.610, 0.355, 1)'
+                });
+
+                animation.onfinish = () => confetti.remove();
+            }
+        }
+
+        // Иконки социальных сетей
+        document.querySelectorAll('.icon').forEach(icon => {
+            icon.addEventListener('click', function () {
+                const emojis = ['💌', '📸', '🎵', '💝'];
+                const current = this.textContent;
+                const index = emojis.indexOf(current);
+                this.textContent = emojis[(index + 1) % emojis.length];
+
+                // Эффект пульсации
+                this.style.animation = 'none';
+                setTimeout(() => {
+                    this.style.animation = '';
+                }, 10);
+            });
+        });
+
+        // Инициализация при загрузке
+        window.addEventListener('load', () => {
+            createShapes();
+            createParticles();
+            animateEmojis();
+
+            // Плавное появление
+            document.querySelector('.main-container').style.opacity = '1';
+        });
+
+        // Движение курсора
+        document.addEventListener('mousemove', (e) => {
+            const x = e.clientX / window.innerWidth;
+            const y = e.clientY / window.innerHeight;
+
+            document.querySelector('.main-container').style.transform =
+                `perspective(1000px) rotateY(${x * 5 - 2.5}deg) rotateX(${y * -5 + 2.5}deg)`;
+        });
+    </script>
+</body>
+
+</html>
